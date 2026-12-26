@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Rajdhani", "Plus Jakarta Sans", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-image: url("../assets/images/bike_bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+header a,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+h1,
+h2 {
+  letter-spacing: 0.03em;
+}
+
+/* Custom sleek red showroom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dc2626, #991b1b);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ef4444, #dc2626);
+}
+
+#collection {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  #collection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  #collection {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  #collection {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-enter {
+  animation: toastSlideIn 0.25s ease-out forwards;
+}
+
+/* ===== Bike Overview Cinematic Animations ===== */
+@keyframes bikeIntroCurtain {
+  0% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  72% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-102%);
+    opacity: 0;
+  }
+}
+
+.bike-intro-curtain {
+  animation: bikeIntroCurtain 1.05s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+@keyframes bikeLineDraw {
+  from {
+    stroke-dashoffset: 1200;
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.bike-wireframe-draw path,
+.bike-wireframe-draw circle,
+.bike-wireframe-draw line {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: bikeLineDraw 0.78s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes heroWordmarkReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.08) translateY(24px);
+    letter-spacing: 0.14em;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    letter-spacing: 0.02em;
+  }
+}
+
+.bike-wordmark-reveal {
+  animation: heroWordmarkReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+@keyframes heroImageRise {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.bike-hero-image-enter {
+  animation: heroImageRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.bike-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@keyframes calloutPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.55);
+    opacity: 0.35;
+  }
+}
+
+.callout-dot-ring {
+  animation: calloutPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes calloutLineGrow {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.callout-reveal {
+  animation: calloutLineGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.05s both;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(42px) scale(0.96);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, filter;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+.scroll-reveal-left {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateX(-56px) skewX(2deg) scale(0.96);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, filter;
+}
+
+.scroll-reveal-left.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateX(0) skewX(0) scale(1);
+}
+
+.scroll-reveal-right {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateX(56px) skewX(-2deg) scale(0.96);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, filter;
+}
+
+.scroll-reveal-right.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateX(0) skewX(0) scale(1);
+}
+
+.scroll-reveal-zoom {
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(0.86) translateY(28px);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, filter;
+}
+
+.scroll-reveal-zoom.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1) translateY(0);
+}
+
+.scroll-reveal-flip {
+  opacity: 0;
+  filter: blur(5px);
+  transform: perspective(1000px) rotateX(14deg) translateY(36px) scale(0.95);
+  transform-origin: center bottom;
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, filter;
+}
+
+.scroll-reveal-flip.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.45;
+  }
+}
+
+.scroll-indicator-bounce {
+  animation: scrollBounce 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bike-intro-curtain,
+  .bike-wireframe-draw path,
+  .bike-wireframe-draw circle,
+  .bike-wireframe-draw line,
+  .bike-wordmark-reveal,
+  .bike-hero-image-enter,
+  .bike-float-slow,
+  .callout-dot-ring,
+  .callout-reveal,
+  .scroll-indicator-bounce {
+    animation: none !important;
+  }
+
+  .scroll-reveal,
+  .scroll-reveal-left,
+  .scroll-reveal-right,
+  .scroll-reveal-zoom,
+  .scroll-reveal-flip {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== Home Luxury Hero Polish ===== */
+@keyframes heroTextRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  animation: heroTextRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes btnSheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  transition: transform 0.65s ease;
+}
+
+.btn-sheen:hover::after {
+  animation: btnSheen 0.75s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .btn-sheen:hover::after {
+    animation: none !important;
+  }
+}
