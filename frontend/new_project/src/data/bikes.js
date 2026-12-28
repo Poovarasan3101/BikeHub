@@ -22,7 +22,7 @@ export const bikes = [
   },
   {
     id: 2,
-    img: "https://i.pinimg.com/736x/70/7c/75/707c75e590935c13428e0b60566570c3.jpg",
+    img: "/collections/yamaha-mt15-3d.jpg",
     name: "Yamaha MT-15",
     brand: "Yamaha",
     category: "Street",
@@ -64,7 +64,7 @@ export const bikes = [
   },
   {
     id: 4,
-    img: "https://i.pinimg.com/1200x/a3/62/48/a362480ebb0a60325539a016a2bae62b.jpg",
+    img: "/collections/ktm-duke-125-3d.jpg",
     name: "KTM Duke 125",
     brand: "KTM",
     category: "Street",
@@ -85,7 +85,7 @@ export const bikes = [
   },
   {
     id: 5,
-    img: "https://i.pinimg.com/736x/48/06/ca/4806ca749e64124ab04a5f5020a0d355.jpg",
+    img: "/collections/ktm-duke-200-3d.jpg",
     name: "KTM Duke 200",
     brand: "KTM",
     category: "Street",
@@ -106,7 +106,7 @@ export const bikes = [
   },
   {
     id: 6,
-    img: "https://i.pinimg.com/736x/c8/40/a1/c840a16f0b371f4782ad1c809743b1f3.jpg",
+    img: "/collections/ktm-duke-390-3d.jpg",
     name: "KTM Duke 390",
     brand: "KTM",
     category: "Street",
@@ -127,7 +127,7 @@ export const bikes = [
   },
   {
     id: 7,
-    img: "https://i.pinimg.com/1200x/57/ba/6e/57ba6e71e96af7f0782d5b634db64f12.jpg",
+    img: "/collections/ktm-rc-200-3d.jpg",
     name: "KTM RC 200",
     brand: "KTM",
     category: "Sport",
@@ -148,7 +148,7 @@ export const bikes = [
   },
   {
     id: 8,
-    img: "https://i.pinimg.com/1200x/54/d6/6f/54d66f16016ed58e314ea427301d695a.jpg",
+    img: "/collections/classic-350-3d.jpg",
     name: "Classic 350",
     brand: "Royal Enfield",
     category: "Cruiser",
@@ -169,7 +169,7 @@ export const bikes = [
   },
   {
     id: 9,
-    img: "https://i.pinimg.com/736x/1b/75/ce/1b75cee63963f89033eb1636903ba9d1.jpg",
+    img: "/collections/hunter-350-3d.jpg",
     name: "Hunter 350",
     brand: "Royal Enfield",
     category: "Cruiser",
@@ -190,7 +190,7 @@ export const bikes = [
   },
   {
     id: 10,
-    img: "https://i.pinimg.com/736x/ba/4f/0f/ba4f0f768c6de921ce1ef630321e2340.jpg",
+    img: "/collections/meteor-350-3d.jpg",
     name: "Meteor 350",
     brand: "Royal Enfield",
     category: "Cruiser",
@@ -211,7 +211,7 @@ export const bikes = [
   },
   {
     id: 11,
-    img: "https://i.pinimg.com/736x/73/7e/b4/737eb42acb25c29a975ca44d20d29ac4.jpg",
+    img: "/collections/himalayan-450-3d.jpg",
     name: "Himalayan 450",
     brand: "Royal Enfield",
     category: "Adventure",

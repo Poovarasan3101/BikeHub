@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import Logo from "../assets/images/nav/bike-logo.png";
+import Logo from "../assets/images/nav/bike-logo.svg";
 import { useApp } from "../context/AppContext";
 
 const navLinks = [
@@ -53,10 +53,14 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 h-20 w-full border-b border-white/10 bg-black/50 text-white backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
         {/* Brand */}
-        <Link to="/" className="flex items-center gap-2 text-2xl sm:text-3xl font-bold shrink-0">
-          <img src={Logo} alt="BikeHub Logo" className="h-10 w-auto object-contain" />
-          <span className="drop-shadow-md">
-            Bike<span className="text-red-600">Hub</span>
+        <Link to="/" className="group flex items-center gap-2.5 text-2xl sm:text-3xl font-bold shrink-0">
+          <img
+            src={Logo}
+            alt="BikeHub Logo"
+            className="h-11 w-11 object-contain drop-shadow-[0_0_12px_rgba(239,68,68,0.45)] transition duration-300 group-hover:scale-105"
+          />
+          <span className="drop-shadow-md tracking-wider">
+            Bike<span className="bg-gradient-to-r from-red-500 to-orange-400 bg-clip-text text-transparent">Hub</span>
           </span>
         </Link>
 
